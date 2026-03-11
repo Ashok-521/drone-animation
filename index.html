@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Drone Animation with LoRa and ESP32</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            overflow: hidden;
+        }
+        
+        #canvas-container {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+        }
+        
+        #controls {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            min-width: 250px;
+        }
+        
+        #controls h3 {
+            margin: 0 0 15px 0;
+            color: #333;
+        }
+        
+        .control-group {
+            margin-bottom: 15px;
+        }
+        
+        .control-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #555;
+        }
+        
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-right: 10px;
+            margin-bottom: 5px;
+        }
+        
+        button:hover {
+            background: #5a6fd8;
+        }
+        
+        button:active {
+            transform: scale(0.98);
+        }
+        
+        #info {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+        }
+        
+        .status-indicator {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-right: 5px;
+        }
+        
+        .status-connected {
+            background: #4CAF50;
+        }
+        
+        .status-disconnected {
+            background: #f44336;
+        }
+    </style>
+</head>
+<body>
+    <div id="canvas-container">
+        <canvas id="drone-canvas"></canvas>
+    </div>
+    
+    <div id="controls">
+        <h3>Search & Rescue Drone</h3>
+        
+        <div class="control-group">
+            <label>Flight Controls</label>
+            <button id="takeoff">Take Off</button>
+            <button id="land">Land</button>
+            <button id="hover">Hover</button>
+            <button id="start-search">Start Search</button>
+        </div>
+        
+        <div class="control-group">
+            <label>Movement</label>
+            <button id="move-forward">Forward</button>
+            <button id="move-backward">Backward</button>
+            <button id="move-left">Left</button>
+            <button id="move-right">Right</button>
+        </div>
+        
+        <div class="control-group">
+            <label>Rotation</label>
+            <button id="rotate-left">Rotate Left</button>
+            <button id="rotate-right">Rotate Right</button>
+        </div>
+        
+        <div class="control-group">
+            <label>Search Pattern</label>
+            <button id="spiral-search">Spiral Search</button>
+            <button id="grid-search">Grid Search</button>
+        </div>
+        
+        <div class="control-group">
+            <label>Animation Speed</label>
+            <input type="range" id="speed-slider" min="0.1" max="2" step="0.1" value="1">
+            <span id="speed-value">1.0x</span>
+        </div>
+    </div>
+    
+    <div id="info">
+        <h4>Search & Rescue Status</h4>
+        <p><span class="status-indicator status-connected"></span>LoRa Module: Connected</p>
+        <p><span class="status-indicator status-connected"></span>ESP32 Processor: Active</p>
+        <p><span class="status-indicator status-connected"></span>Thermal Camera: Active</p>
+        <p><span class="status-indicator status-connected"></span>Signal Strength: Strong</p>
+        <p>Altitude: <span id="altitude">0.0</span>m</p>
+        <p>Battery: <span id="battery">85</span>%</p>
+        <p>Search Status: <span id="search-status">Ready</span></p>
+        <p>Persons Found: <span id="persons-found">0</span></p>
+    </div>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="drone-animation.js"></script>
+</body>
+</html>
